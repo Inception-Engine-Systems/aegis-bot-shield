@@ -1,0 +1,48 @@
+# aegis-bot-shield
+
+**Drop-in ARTEX-era and agentic defense toolkit for GitHub repositories, Python ASGI/FastAPI applications, and Cloudflare Workers.**
+
+Built by **Inception Engine Systems** to cover the operational gaps where generic web bot fight modes and proof-of-work gates do not reach.
+
+## Four Defensive Modules
+
+1. **GitHub PR & Issue AI-Slop / Sybil Bot Gate** (`aegis_bot_shield.github_gate` + `github-action/bot-shield.yml`):
+   - Behavioral scoring across PR burst velocity, boilerplate diff-to-test ratio, ghost/copycat commit metadata, and optional offline HMAC-salted contributor verification.
+2. **Agentic Velocity & Iterative-Retry Detector** (`aegis_bot_shield.velocity`):
+   - Detects the FBI `I-120526-PSA` ARTEX fingerprint: sliding-window `(ip_prefix, session, route, payload_simhash)` mutation-loop tracking across rapid `1-5s` `401/403/404/422` retries, plus headless/Playwright header and navigation-graph coherence checks (`artex-auth-pentest` and spoofed User-Agents).
+3. **Sub-2ms Indirect Prompt-Injection & MCP Tool-Call Edge Filter** (`aegis_bot_shield.prompt_filter` + `edge/cloudflare_worker.ts`):
+   - Strips Unicode Tags (`U+E0000..U+E007F`), zero-width and bidi override smuggling, hidden HTML/Markdown instruction overrides, and poisoned MCP tool-description payloads in under 2ms with zero external calls.
+4. **Short-Lived Agent Passports & Signed SOAR Containment** (`aegis_bot_shield.passport`, `aegis_bot_shield.soar`, `aegis_bot_shield.asgi`):
+   - Pure ASGI middleware enforcing `<=300s` HMAC-SHA256 scoped machine passports (`aud`, `scope`, `exp`, `jti` anti-replay cache) and emitting `HMAC-SHA256` signed containment webhooks formatted for Slack, PagerDuty, and Cloudflare WAF.
+
+## Zero-Egress Guarantee
+
+- Pure Python 3.11+ standard library with zero external runtime dependencies.
+- Zero telemetry, zero external API calls during inspection, works completely offline in CI, ASGI apps, or Cloudflare edge workers.
+
+## Quick Start (ASGI / FastAPI)
+
+```python
+from aegis_bot_shield import AegisBotShieldMiddleware, mint_passport
+
+# Wrap any ASGI / FastAPI app
+app = AegisBotShieldMiddleware(
+    app,
+    passport_secret="replace-with-runtime-secret",
+    protected_prefixes=("/api/agent/",),
+    soar_secret="replace-with-soar-hmac-secret",
+    soar_callback=lambda headers, body: None,
+)
+
+# Mint a short-lived 120s agent passport (hard cap: 300s)
+token = mint_passport(
+    secret="replace-with-runtime-secret",
+    aud="billing-agent",
+    scope="orders:write",
+    ttl_seconds=120,
+)
+```
+
+## License
+
+Apache-2.0 - see [LICENSE](LICENSE).

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-bot-shield"
+version = "0.1.0"
+description = "ARTEX-era and agentic defense toolkit: GitHub AI-slop gate, sliding-window mutation-loop velocity detector, sub-2ms prompt-injection edge filter, short-lived agent passports, and signed SOAR webhooks."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Inception Engine Systems", email = "engineering@inceptionengine.systems" },
+]
+keywords = ["security", "asgi", "bot-defense", "prompt-injection", "mcp", "cloudflare-worker", "soar"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["aegis_bot_shield*"]
