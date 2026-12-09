@@ -1,4 +1,4 @@
-name: "Aegis Bot Shield PR & Prompt Gate"
+name: "Aegis Bot Shield PR and Prompt Gate"
 description: "Offline GitHub PR sybil/slop gate and sub-2ms invisible Unicode Tag Plane / prompt-injection filter."
 author: "Inception Engine Systems"
 branding:
