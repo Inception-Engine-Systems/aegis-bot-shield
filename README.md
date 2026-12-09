@@ -4,6 +4,9 @@
 
 Built by **Inception Engine Systems** to cover the operational gaps where generic web bot fight modes and proof-of-work gates do not reach.
 
+- **Live Optical Unicode X-Ray & Passport Lab (Zero Login, 100% Client-Side):** https://inception-engine-systems.github.io/aegis-bot-shield/
+- **Drop-In GitHub Action:** `uses: Inception-Engine-Systems/aegis-bot-shield@v0.1.0`
+
 ## Four Defensive Modules
 
 1. **GitHub PR & Issue AI-Slop / Sybil Bot Gate** (`aegis_bot_shield.github_gate` + `github-action/bot-shield.yml`):

@@ -5,3 +5,6 @@ dist/
 build/
 .pytest_cache/
 .mypy_cache/
+docs/DESIGN_PLAN.json
+docs/DESIGN.md
+docs/*.pen

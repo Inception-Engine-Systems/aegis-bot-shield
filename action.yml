@@ -1,0 +1,90 @@
+name: "Aegis Bot Shield PR & Prompt Gate"
+description: "Offline GitHub PR sybil/slop gate and sub-2ms invisible Unicode Tag Plane / prompt-injection filter."
+author: "Inception Engine Systems"
+branding:
+  icon: "lock"
+  color: "gray-dark"
+
+inputs:
+  block-on-slop:
+    description: "Exit non-zero when a PR or issue exceeds the behavioral bot/slop threshold"
+    required: false
+    default: "true"
+  inspect-prompt-smuggling:
+    description: "Scan PR/issue title and body for invisible Unicode Tag Plane (U+E0000..U+E007F), bidi overrides, and hidden prompt injections"
+    required: false
+    default: "true"
+
+outputs:
+  decision:
+    description: "Gate decision (allow, challenge, or block)"
+    value: ${{ steps.gate.outputs.decision }}
+  threat-score:
+    description: "Combined behavioral and prompt-smuggling threat score (0-100)"
+    value: ${{ steps.gate.outputs.threat-score }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: "3.11"
+    - name: Evaluate PR/Issue behavior and prompt smuggling offline
+      id: gate
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        EVENT_PATH: ${{ github.event_path }}
+        BLOCK_ON_SLOP: ${{ inputs.block-on-slop }}
+        INSPECT_PROMPT: ${{ inputs.inspect-prompt-smuggling }}
+      run: |
+        python3 - <<'PY'
+        import json
+        import os
+        from aegis_bot_shield.github_gate import GateInput, evaluate_submission
+        from aegis_bot_shield.prompt_filter import inspect_prompt_or_tool_payload
+
+        with open(os.environ["EVENT_PATH"], "r", encoding="utf-8") as fh:
+            payload = json.load(fh)
+
+        item = payload.get("pull_request") or payload.get("issue") or {}
+        user = (item.get("user") or {}).get("login", "unknown")
+        title = item.get("title") or ""
+        body = item.get("body") or ""
+        additions = int(item.get("additions") or 0)
+        changed_files = int(item.get("changed_files") or 0)
+
+        verdict = evaluate_submission(
+            GateInput(
+                actor=user,
+                title=title,
+                body=body,
+                code_lines_added=additions,
+                test_lines_added=0,
+                changed_files=changed_files,
+                commits=[],
+            )
+        )
+        combined_score = verdict.score
+        decision = verdict.decision
+        reasons = list(verdict.reasons)
+
+        if os.environ.get("INSPECT_PROMPT", "true").lower() == "true":
+            pf = inspect_prompt_or_tool_payload(f"{title}\n{body}")
+            if pf.detections:
+                reasons.extend(pf.detections)
+                combined_score = min(100, max(combined_score, pf.threat_score))
+                if pf.blocked:
+                    decision = "block"
+
+        gh_out = os.environ.get("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as out_fh:
+                out_fh.write(f"decision={decision}\n")
+                out_fh.write(f"threat-score={combined_score}\n")
+
+        print(f"Aegis Bot Shield: decision={decision} score={combined_score} reasons={reasons}")
+        if decision == "block" and os.environ.get("BLOCK_ON_SLOP", "true").lower() == "true":
+            raise SystemExit(2)
+        PY
