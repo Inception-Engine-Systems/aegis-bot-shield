@@ -1,9 +1,12 @@
 # aegis-bot-shield
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Aegis_Bot_Shield_PR_and_Prompt_Gate-0f0f11?style=flat-square&logo=githubactions&logoColor=dafa9c)](https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate) [![Live Unicode X-Ray](https://img.shields.io/badge/Browser_Demo-Unicode_X--Ray_%26_Passport_Lab-34d399?style=flat-square)](https://inception-engine-systems.github.io/aegis-bot-shield/) [![License](https://img.shields.io/badge/License-Apache_2.0-1f6f50?style=flat-square)](LICENSE)
+
 **Drop-in ARTEX-era and agentic defense toolkit for GitHub repositories, Python ASGI/FastAPI applications, and Cloudflare Workers.**
 
 Built by **Inception Engine Systems** to cover the operational gaps where generic web bot fight modes and proof-of-work gates do not reach.
 
+- **GitHub Actions Marketplace:** https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate
 - **Live Optical Unicode X-Ray & Passport Lab (Zero Login, 100% Client-Side):** https://inception-engine-systems.github.io/aegis-bot-shield/
 - **Drop-In GitHub Action:** `uses: Inception-Engine-Systems/aegis-bot-shield@v0.1.0`
 
