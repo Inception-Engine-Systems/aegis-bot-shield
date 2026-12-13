@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "systems.inceptionengine/aegis-bot-shield",
+  "title": "Aegis Bot Shield & x402 Verification Server",
+  "description": "Hosted PR bot-reputation, deterministic constraint verification, and static CWE safety preflight via 10 free X-Trial-Mode calls, $49/mo Pro API Key, or x402 Base Mainnet USDC.",
+  "version": "0.1.0",
+  "websiteUrl": "https://x402.inceptionengine.systems/llms.txt",
+  "repository": {
+    "url": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402.inceptionengine.systems/.well-known/mcp.json"
+    }
+  ],
+  "x402": {
+    "discoveryUrl": "https://x402.inceptionengine.systems/.well-known/x402.json",
+    "bazaarUrl": "https://x402.inceptionengine.systems/x402/bazaar.json",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x0A1238eCCA70C38D679680F353160D9Fd2dcEEd0",
+    "trialHeader": "X-Trial-Mode: true",
+    "freeTrialCalls": 10,
+    "stripeCheckoutUrl": "https://buy.stripe.com/7sY4gBd5n0el8u93dJ3cc00",
+    "redeemEndpoint": "https://x402.inceptionengine.systems/v1/keys/redeem"
+  }
+}

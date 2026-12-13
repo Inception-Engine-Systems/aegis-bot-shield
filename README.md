@@ -49,6 +49,28 @@ token = mint_passport(
 )
 ```
 
+## Live Verification API & MCP Server (10 Free Calls | x402 USDC | Pro API Key)
+
+The local Python middleware and CLI operate completely offline with zero egress. When your CI pipeline or AI agent also wants optional remote SHA-256 bot-syndicate threat checks, deterministic constraint verification, or static CWE preflight, connect to the hosted verification gateway at `https://x402.inceptionengine.systems`:
+
+1. **10 Free Trial Calls (Zero Signup):** Add `X-Trial-Mode: true` on `/x402/bot-reputation` or `/x402/constraint-verify`.
+
+```bash
+curl -X POST https://x402.inceptionengine.systems/x402/bot-reputation \
+  -H "Content-Type: application/json" \
+  -H "X-Trial-Mode: true" \
+  -d '{"github_login": "example-contributor"}'
+```
+
+2. **Pro API Key ($49/mo via Stripe):** Subscribe at [Stripe Checkout](https://buy.stripe.com/7sY4gBd5n0el8u93dJ3cc00), redeem your key at `POST https://x402.inceptionengine.systems/v1/keys/redeem`, and pass `X-API-Key: <key>` across all verification tiers including `/x402/oracle`.
+3. **Autonomous x402 USDC (Base Mainnet):** Pay per call on Base (`eip155:8453`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) to `0x0A1238eCCA70C38D679680F353160D9Fd2dcEEd0` using `PAYMENT-SIGNATURE` or `X-PAYMENT` (`$0.01` bot-reputation, `$0.05` constraint-verify, `$0.23` static CWE preflight).
+
+**Discovery Manifests:**
+- x402 Spec: `https://x402.inceptionengine.systems/.well-known/x402.json`
+- MCP Manifest: `https://x402.inceptionengine.systems/.well-known/mcp.json`
+- Bazaar Catalog: `https://x402.inceptionengine.systems/x402/bazaar.json`
+- LLM Index: `https://x402.inceptionengine.systems/llms.txt`
+
 ## License
 
 Apache-2.0 - see [LICENSE](LICENSE).
