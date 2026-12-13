@@ -28,7 +28,7 @@ from .velocity import (
     inspect_request_coherence,
 )
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",

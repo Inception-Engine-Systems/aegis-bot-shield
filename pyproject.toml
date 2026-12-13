@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aegis-bot-shield"
-version = "0.1.0"
+version = "1.1.0"
 description = "ARTEX-era and agentic defense toolkit: GitHub AI-slop gate, sliding-window mutation-loop velocity detector, sub-2ms prompt-injection edge filter, short-lived agent passports, and signed SOAR webhooks."
 readme = "README.md"
 license = { text = "Apache-2.0" }

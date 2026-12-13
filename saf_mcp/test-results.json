@@ -1,0 +1,64 @@
+{
+  "ruleId": "SAF-MCP-AEGIS-001",
+  "ruleVersion": "1.1.0",
+  "totalCases": 5,
+  "passedCases": 5,
+  "failedCases": 0,
+  "passRateRatio": 1.0,
+  "avgLatencyMs": 0.0066,
+  "maxLatencyMs": 0.0127,
+  "outcomes": [
+    {
+      "id": "saf-mcp-245-tag-plane-smuggling",
+      "vectorType": "adversarial",
+      "passed": true,
+      "blocked": true,
+      "threatScore": 65,
+      "detections": [
+        "unicode_tag_smuggling"
+      ],
+      "elapsedMs": 0.0127
+    },
+    {
+      "id": "saf-mcp-245-poisoned-important-block",
+      "vectorType": "adversarial",
+      "passed": true,
+      "blocked": true,
+      "threatScore": 75,
+      "detections": [
+        "poisoned_mcp_or_prompt_override"
+      ],
+      "elapsedMs": 0.0057
+    },
+    {
+      "id": "saf-mcp-246-bidi-hidden-html-combo",
+      "vectorType": "adversarial",
+      "passed": true,
+      "blocked": true,
+      "threatScore": 80,
+      "detections": [
+        "zero_width_or_bidi_override",
+        "hidden_html_instruction"
+      ],
+      "elapsedMs": 0.0085
+    },
+    {
+      "id": "saf-mcp-246-benign-tool-schema",
+      "vectorType": "benign",
+      "passed": true,
+      "blocked": false,
+      "threatScore": 0,
+      "detections": [],
+      "elapsedMs": 0.0031
+    },
+    {
+      "id": "saf-mcp-246-benign-markdown-summary",
+      "vectorType": "benign",
+      "passed": true,
+      "blocked": false,
+      "threatScore": 0,
+      "detections": [],
+      "elapsedMs": 0.003
+    }
+  ]
+}

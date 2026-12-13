@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0 - 2026-12-13
+
+- **SAF-MCP Detection Rule & Measured Evaluation (`saf_mcp/`)**: Added `saf_mcp/detection-rule.yml` (`SAF-MCP-AEGIS-001`), `saf_mcp/test_detection_rule.py`, and measured benchmark results in `saf_mcp/test-results.json` for `saf-mcp #245/#246`.
+
 ## v0.1.0 - 2026-12-09
 
 - **Sub-2ms Prompt-Smuggling & MCP Filter (`aegis_bot_shield.prompt_filter` + `edge/cloudflare_worker.ts`)**: Strips invisible Unicode Tag Plane (`U+E0000..U+E007F`), zero-width/bidi overrides, hidden HTML/Markdown instruction overrides, and poisoned MCP tool schemas (`0.083ms` avg benchmark).

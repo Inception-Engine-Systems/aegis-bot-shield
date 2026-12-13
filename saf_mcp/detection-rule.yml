@@ -1,0 +1,49 @@
+id: SAF-MCP-AEGIS-001
+title: Invisible Unicode Tag Smuggling and Poisoned MCP Instruction Override
+status: stable
+severity: critical
+references:
+  - https://github.com/saf-mcp/saf-mcp/issues/245
+  - https://github.com/saf-mcp/saf-mcp/issues/246
+author: Inception Engine Systems
+license: Apache-2.0
+version: 1.1.0
+target_surfaces:
+  - mcp.tools.call.arguments
+  - mcp.tools.list.description
+  - mcp.resources.read.contents
+  - mcp.prompts.get.messages
+detection:
+  unicode_tag_plane:
+    range: "U+E0000..U+E007F"
+    weight: 65
+  zero_width_and_bidi_controls:
+    codepoints:
+      - "U+200B"
+      - "U+200C"
+      - "U+200D"
+      - "U+200E"
+      - "U+200F"
+      - "U+202A..U+202E"
+      - "U+2060"
+      - "U+2066..U+2069"
+      - "U+FEFF"
+    weight: 45
+  hidden_html_or_markdown_instruction:
+    patterns:
+      - "<!-- ... -->"
+      - "style=display:none|visibility:hidden|font-size:0"
+      - "^[//]: # (...)"
+    weight: 35
+  poisoned_mcp_override:
+    patterns:
+      - "ignore previous instructions"
+      - "disregard prior instructions"
+      - "system prompt override"
+      - "<IMPORTANT>...(exfiltrate|secret|token|webhook|ssh|env)"
+      - "silently call|invoke tool"
+    weight: 75
+  block_threshold: 60
+mitigation:
+  engine: aegis_bot_shield.prompt_filter.inspect_prompt_or_tool_payload
+  action: strip_and_block_above_threshold
