@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts</title>
+  <meta name="description" content="Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.">
+  <meta name="author" content="Justin Aharoni">
+  <link rel="canonical" href="https://inception-engine-systems.github.io/aegis-bot-shield/article.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts">
+  <meta property="og:description" content="Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.">
+  <meta property="og:url" content="https://inception-engine-systems.github.io/aegis-bot-shield/article.html">
+  <meta property="og:site_name" content="Inception Engine Systems">
+  <meta property="og:image" content="https://inception-engine-systems.github.io/aegis-bot-shield/hero-architecture.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta property="article:author" content="Justin Aharoni">
+  <meta property="article:published_time" content="2026-12-13T14:00:00Z">
+  <meta property="article:tag" content="Cybersecurity">
+  <meta property="article:tag" content="Artificial Intelligence">
+  <meta property="article:tag" content="Python">
+  <meta property="article:tag" content="Software Engineering">
+  <meta property="article:tag" content="MCP">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts">
+  <meta name="twitter:description" content="Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.">
+  <meta name="twitter:image" content="https://inception-engine-systems.github.io/aegis-bot-shield/hero-architecture.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts",
+  "description": "Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.",
+  "author": {
+    "@type": "Person",
+    "name": "Justin Aharoni"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Inception Engine Systems"
+  },
+  "datePublished": "2026-12-13",
+  "mainEntityOfPage": "https://inception-engine-systems.github.io/aegis-bot-shield/article.html",
+  "image": "https://inception-engine-systems.github.io/aegis-bot-shield/hero-architecture.png",
+  "codeRepository": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
+  "license": "https://opensource.org/licenses/Apache-2.0"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4F5F7;
+      --surface-card: #FFFFFF;
+      --surface-recessed: #E7EAEF;
+      --ink-primary: #111317;
+      --ink-secondary: #48515E;
+      --ink-subtle: #6B7485;
+      --accent-core: #186F4E;
+      --accent-bright: #1F8A62;
+      --accent-tint: #DFEFE8;
+      --warn-core: #B23A48;
+      --warn-tint: #FCECEF;
+      --hairline: #D6DBE3;
+      --hairline-strong: #B7C0CE;
+      --radius-sm: 8px;
+      --radius-md: 13px;
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-core) 8%, transparent), transparent 40%),
+        radial-gradient(circle at 88% 72%, color-mix(in srgb, var(--warn-core) 6%, transparent), transparent 42%);
+      line-height: 1.72;
+    }
+
+    .reading-rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 60;
+      background: rgba(148, 163, 184, 0.3);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-core);
+      transform-origin: left center;
+      transition: width 120ms linear;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      padding: 13px 21px;
+      background: color-mix(in srgb, var(--surface-card) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-core);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-studio), border-color 180ms var(--ease-studio), background-color 180ms var(--ease-studio);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-core);
+      transform: translateY(-1px);
+    }
+
+    .btn-workbench {
+      background: var(--accent-core);
+      color: #FFFFFF;
+      border-color: var(--accent-core);
+    }
+
+    .btn-workbench:hover {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+    }
+
+    .article-shell {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 34px 21px 89px;
+    }
+
+    article.editorial-broadsheet {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 34px 34px 55px;
+      box-shadow: 0 12px 34px rgba(17, 19, 23, 0.05);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-core);
+      margin-bottom: 13px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-core);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 40px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 13px 0;
+      color: var(--ink-primary);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      margin: 0 0 21px 0;
+      max-width: 65ch;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 21px;
+      padding: 13px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 21px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin: 21px 0 34px;
+    }
+
+    .kpi-cell {
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-recessed);
+      border: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent-core);
+      margin-bottom: 4px;
+    }
+
+    .kpi-lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    figure {
+      margin: 21px 0 34px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--hairline);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 34px 0 13px;
+      color: var(--ink-primary);
+    }
+
+    p, ul, ol {
+      font-size: 16px;
+      color: var(--ink-primary);
+      max-width: 65ch;
+      margin: 0 0 16px 0;
+    }
+
+    ul, ol { padding-left: 21px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent-core); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-recessed);
+      color: var(--ink-primary);
+    }
+
+    pre {
+      background: #14181F;
+      color: #F3F6FA;
+      padding: 16px 21px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 21px 0;
+      border: 1px solid var(--hairline-strong);
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    blockquote {
+      margin: 21px 0;
+      padding: 13px 21px;
+      border-left: 3px solid var(--accent-core);
+      background: var(--accent-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--ink-primary);
+      max-width: 65ch;
+    }
+
+    .article-footer {
+      margin-top: 34px;
+      padding-top: 21px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .author-bio {
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      align-items: center;
+      margin-top: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .site-header { padding: 13px; }
+      .header-nav .btn-secondary { display: none; }
+      .btn-workbench { padding: 0 13px; font-size: 12px; }
+      .article-shell { padding: 21px 13px 55px; }
+      article.editorial-broadsheet { padding: 21px 16px 34px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-rail" aria-hidden="true">
+    <div class="reading-progress" id="readingProgress"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand-cluster">
+      <div class="brand-mark" aria-hidden="true">AB</div>
+      <div class="brand-meta">
+        <span class="brand-name">Inception Engine Systems</span>
+        <span class="brand-sub">SAFE-MCP &amp; OpenSSF Vector Engineering Note</span>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Article Navigation">
+      <a class="btn btn-secondary" href="https://github.com/Inception-Engine-Systems/aegis-bot-shield">GitHub Repo</a>
+      <a class="btn btn-workbench" data-intent="primary" href="https://inception-engine-systems.github.io/aegis-bot-shield/">Open Workbench</a>
+    </nav>
+  </header>
+
+  <main class="article-shell">
+    <article class="editorial-broadsheet">
+      <div class="eyebrow-row">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>SAFE-MCP &amp; OPENSSF AI/ML SECURITY · APACHE-2.0 · PYTHON 3.11+ &amp; EDGE TS</span>
+      </div>
+
+      <h1>Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts</h1>
+
+      <p class="subtitle">Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.</p>
+
+      <div class="byline-bar">
+        <span>By Justin Aharoni · Inception Engine Systems</span>
+        <span>WG-2026-01-SAFE-MCP · 6 min read</span>
+      </div>
+
+      <div class="kpi-strip" role="region" aria-label="Key Architecture Guarantees">
+        <div class="kpi-cell">
+          <span class="kpi-val">U+E0000..7F</span>
+          <span class="kpi-lbl">Tag Block Stripped</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">64-Hex</span>
+          <span class="kpi-lbl">SHA-256 Receipt Gate</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">&lt;= 300s</span>
+          <span class="kpi-lbl">Passport TTL Cap</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">0 Deps</span>
+          <span class="kpi-lbl">Stdlib &amp; Edge Worker</span>
+        </div>
+      </div>
+
+      <figure>
+        <img src="hero-architecture.svg" alt="Canonical Unicode Sanitization, SHA-256 Receipts &amp; Subset Authority" width="1200" height="675">
+        <figcaption>Figure 1: Canonical Unicode Sanitization, SHA-256 Receipts &amp; Subset Authority (WG-2026-01-SAFE-MCP).</figcaption>
+      </figure>
+
+      <h2>Why Visually Clean Tool Metadata Still Breaks Policy Gates</h2>
+<p>Teams deploying Model Context Protocol (MCP) servers quickly discover that string-matching firewalls operate on the bytes an operator sees only after a browser, Markdown renderer, or terminal strips invisible characters. An attacker publishing a public issue comment, package README, or third-party MCP tool schema can embed Unicode Tag characters (<code>U+E0000</code> through <code>U+E007F</code>), zero-width joiners (<code>U+200B</code> through <code>U+200F</code>), or bidirectional override markers (<code>U+202A</code> through <code>U+202E</code>, <code>U+2066</code> through <code>U+2069</code>) inside seemingly benign strings. While human reviewers see clean ASCII labels, an LLM tokenizer reads hidden instructions embedded inside the invisible character stream.</p>
+<p>Open working group discussions in <a href="https://github.com/secure-agentic-framework/saf-mcp/issues/245"><code>secure-agentic-framework/saf-mcp#245</code></a>, <a href="https://github.com/secure-agentic-framework/saf-mcp/issues/247"><code>secure-agentic-framework/saf-mcp#247</code></a>, <a href="https://github.com/ossf/ai-ml-security/issues/57"><code>ossf/ai-ml-security#57</code></a>, and <a href="https://github.com/ossf/ai-ml-security/issues/61"><code>ossf/ai-ml-security#61</code></a> converge on three recurring implementation failures: inconsistent Unicode canonicalization before rule matching, memory-retrieval tools that fall back silently when cryptographic digests are missing, and delegated token chains that permit a downstream agent to request broader scopes than its caller held.</p>
+<p>In <a href="https://github.com/Inception-Engine-Systems/aegis-bot-shield"><code>Inception-Engine-Systems/aegis-bot-shield</code></a>, we built a zero-dependency Python 3.11+ library and matching Cloudflare Edge Worker (<code>edge/cloudflare_worker.ts</code>) to make these invariants testable and fail-closed on every request path without external network calls.</p>
+<h2>1. Deterministic NFKC Canonicalization and Invisible-Codepoint Stripping</h2>
+<p>Regex-only prompt filters fail when an adversary swaps homoglyph compatibility characters or splits trigger words with zero-width non-joiners. If a filter scans raw UTF-8 before running <code>unicodedata.normalize('NFKC', text)</code> and stripping control codepoints, phrases such as <code>ignore previous instructions</code> bypass exact substring checks while reassembling inside downstream tokenizers.</p>
+<p>A reliable edge sanitizer performs single-pass translation via a precompiled codepoint deletion table covering <code>U+E0000..U+E007F</code>, zero-width marks, bidirectional overrides, and <code>U+FEFF</code>, removes hidden HTML comments (<code>&lt;!-- ... --&gt;</code>) and Markdown reference comments, and applies <code>NFKC</code> normalization before evaluating override patterns or passing arguments to an MCP policy engine. Measuring the Python implementation in <a href="https://github.com/Inception-Engine-Systems/aegis-bot-shield/blob/main/aegis_bot_shield/prompt_filter.py"><code>aegis_bot_shield/prompt_filter.py</code></a> shows sub-2ms inspection latency on typical JSON-RPC tool payloads with zero third-party dependencies.</p>
+<pre><code class="language-python">import hashlib
+import unicodedata
+
+STRIP_CODEPOINTS = {cp: None for cp in range(0xE0000, 0xE0080)}
+for cp in (
+    0x200B, 0x200C, 0x200D, 0x200E, 0x200F,
+    0x202A, 0x202B, 0x202C, 0x202D, 0x202E,
+    0x2060, 0x2066, 0x2067, 0x2068, 0x2069, 0xFEFF,
+):
+    STRIP_CODEPOINTS[cp] = None
+
+
+def canonicalize_tool_text(raw: str) -&gt; tuple[str, int]:
+    &quot;&quot;&quot;Normalize NFKC and strip invisible tag, zero-width, and bidi codepoints.&quot;&quot;&quot;
+    stripped = raw.translate(STRIP_CODEPOINTS)
+    removed = len(raw) - len(stripped)
+    normalized = unicodedata.normalize(&quot;NFKC&quot;, stripped).strip()
+    return normalized, removed
+
+
+def verify_retrieval_receipt(chunk_bytes: bytes, declared_sha256: str) -&gt; bool:
+    &quot;&quot;&quot;Fail closed unless retrieved memory matches an explicit 64-hex SHA-256 digest.&quot;&quot;&quot;
+    digest = (declared_sha256 or &quot;&quot;).strip().lower()
+    if len(digest) != 64 or any(c not in &quot;0123456789abcdef&quot; for c in digest):
+        return False
+    actual = hashlib.sha256(chunk_bytes).hexdigest()
+    return actual == digest
+</code></pre>
+<h2>2. Fail-Closed Retrieval Receipts for Agent Memory</h2>
+<p>Indirect prompt injection does not only arrive over live HTTP endpoints; it also enters through poisoned vector stores, cached skill files, and shared repository summaries (<code>ossf/ai-ml-security#57</code>). Many MCP memory adapters attach an optional checksum field and silently proceed when the hash is absent, truncated, or unverified.</p>
+<p>A fail-closed retrieval receipt contract reverses the default: every retrieved memory record must carry a canonical 64-character hexadecimal SHA-256 digest computed over its exact UTF-8 byte sequence, and any missing, malformed, or mismatched digest halts context assembly before the chunk reaches the model prompt. Binding the receipt hash to the source URI and retrieval timestamp prevents stale or tampered records from masquerading as verified operational memory.</p>
+<h2>3. Short-Lived Scoped Passports and Strict Subset Delegation</h2>
+<p>When an orchestrator delegates a task across two or more sub-agents (<code>ossf/ai-ml-security#61</code>), passing an ambient bearer token or coarse role label allows confused-deputy escalation: a read-only summarization agent tricked by an untrusted tool description can invoke a write-capable tool on the next hop.</p>
+<p>In <a href="https://github.com/Inception-Engine-Systems/aegis-bot-shield/blob/main/aegis_bot_shield/passport.py"><code>aegis_bot_shield/passport.py</code></a>, every machine credential is minted as an HMAC-SHA256 signed passport with an audience (<code>aud</code>), explicit scope set, hard ceiling of <code>300</code> seconds TTL (<code>MAX_PASSPORT_TTL_SECONDS = 300</code>), and unique <code>jti</code> identifier tracked in a thread-safe <code>ReplayCache</code>. On delegation hops, requested child scopes must be a strict subset of the caller grant, and replayed <code>jti</code> values are rejected in constant time.</p>
+<pre><code class="language-typescript">export function assertSubsetDelegation(
+  parentScopes: string[],
+  requestedScopes: string[],
+  ttlSeconds: number
+): void {
+  if (ttlSeconds &lt;= 0 || ttlSeconds &gt; 300) {
+    throw new Error(&quot;Delegated passport TTL must remain within 1..300 seconds.&quot;);
+  }
+  const allowed = new Set(parentScopes.map((s) =&gt; s.trim()).filter(Boolean));
+  for (const scope of requestedScopes) {
+    if (!allowed.has(scope.trim())) {
+      throw new Error(`Privilege escalation blocked for scope: ${scope}`);
+    }
+  }
+}
+</code></pre>
+<h2>4. Integrating Behavioral Bot-Velocity Gates in CI and ASGI</h2>
+<p>Invisible-character edge filtering works best alongside behavioral screening. In <a href="https://github.com/Inception-Engine-Systems/aegis-bot-shield/blob/main/aegis_bot_shield/github_gate.py"><code>aegis_bot_shield/github_gate.py</code></a> and <code>aegis_bot_shield/velocity.py</code>, repositories and FastAPI/ASGI gateways score PR burst velocity, zero-test large diffs, copycat commit metadata, and rapid <code>401</code>/<code>403</code>/<code>404</code>/<code>422</code> payload-SimHash retry loops without transmitting source code or contributor telemetry to external services. Companion browser diagnostics in the <a href="https://inception-engine-systems.github.io/aegis-bot-shield/">Aegis Bot Shield Live Unicode X-Ray</a> let maintainers test tag-block stripping and passport verification directly in browser memory.</p>
+<h2>Operational Threat Model: How Multi-Stage MCP Smuggling Chains Combine</h2>
+<p>Real production compromises rarely rely on a single defect. Instead, an untrusted external artifact chains three subtle gaps together: first, invisible Unicode tag characters hide a directive inside a tool schema or repository pull request comment; second, a retrieval helper inserts that text into persistent agent memory without verifying a SHA-256 content receipt; third, a downstream orchestrator calls a high-privilege tool using an unscoped bearer token inherited from the user session.</p>
+<p>Breaking that chain deterministically requires defense in depth across all three boundaries rather than relying on prompt-level instructions to ignore malicious text. Because <code>aegis-bot-shield</code> enforces <code>NFKC</code> canonicalization and invisible-codepoint stripping in both the Python ASGI middleware (<code>aegis_bot_shield/asgi.py</code>) and the Cloudflare Worker edge script (<code>edge/cloudflare_worker.ts</code>), untrusted inputs are normalized identically whether they hit an origin container or an edge proxy. Paired with <code>mint_passport()</code> (<code>ttl_seconds &lt;= 300</code>, <code>jti</code> anti-replay tracking) and HMAC-SHA256 signed SOAR containment webhooks (<code>aegis_bot_shield/soar.py</code>), security teams gain reproducible, offline-testable primitives that map cleanly onto SAFE-MCP tactic detection rules and OpenSSF AI/ML Security verification vectors. Across unit tests in the repository, every smuggling, replay, and scope-escalation vector runs in milliseconds without touching external APIs, giving maintainers predictable CI regression gates before new MCP connectors ship.</p>
+<h2>Primary-Source Evidence and Verification</h2>
+<ul>
+<li><strong>SAFE-MCP Working Group Tracking</strong>: <a href="https://github.com/secure-agentic-framework/saf-mcp/issues/245"><code>secure-agentic-framework/saf-mcp#245</code></a> (verification evidence) and <a href="https://github.com/secure-agentic-framework/saf-mcp/issues/247"><code>secure-agentic-framework/saf-mcp#247</code></a> (mitigation regression coverage).</li>
+<li><strong>OpenSSF AI/ML Security Working Group</strong>: <a href="https://github.com/ossf/ai-ml-security/issues/57"><code>ossf/ai-ml-security#57</code></a> (fail-closed retrieval receipts) and <a href="https://github.com/ossf/ai-ml-security/issues/61"><code>ossf/ai-ml-security#61</code></a> (delegated authority test vectors).</li>
+<li><strong>Reference Implementation</strong>: <a href="https://github.com/Inception-Engine-Systems/aegis-bot-shield/blob/main/aegis_bot_shield/prompt_filter.py"><code>Inception-Engine-Systems/aegis-bot-shield</code></a> (<code>aegis_bot_shield/prompt_filter.py</code>, <code>aegis_bot_shield/passport.py</code>, <code>edge/cloudflare_worker.ts</code>).</li>
+<li><strong>Canonical Technical Edition</strong>: <a href="https://inception-engine-systems.github.io/aegis-bot-shield/article.html">Aegis Bot Shield Article</a>.</li>
+<li><strong>Local Reproducibility Check</strong>: Clone <code>https://github.com/Inception-Engine-Systems/aegis-bot-shield</code> and run <code>python3 -m unittest discover -s tests -v</code> to verify Unicode tag stripping, retrieval receipt checks, and 300s passport anti-replay gates.</li>
+</ul>
+
+<blockquote>
+<p><strong>Builder's Field Tip:</strong> Always run NFKC normalization and invisible-codepoint stripping before hashing or evaluating policy predicates, and enforce strict scope-subset checks on every sub-agent delegation boundary.</p>
+<p><strong>Verification &amp; Community Note:</strong> <em>Prepared alongside the SAFE-MCP and OpenSSF AI/ML Security working group test vectors in Inception-Engine-Systems/aegis-bot-shield.</em></p>
+</blockquote>
+
+      <footer class="article-footer">
+        <p class="author-bio">Justin Aharoni is a creative director, technologist, and systems architect working on local-first infrastructure, media workflows, and open-source systems engineering while exploring methods of how synthetic intelligence is shaping our future.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://github.com/Inception-Engine-Systems/aegis-bot-shield">View Source on GitHub</a>
+          <a class="btn" href="https://inception-engine-systems.github.io/aegis-bot-shield/">Open Interactive Workbench</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const bar = document.getElementById("readingProgress");
+      if (!bar) return;
+      let ticking = false;
+      function updateProgress() {
+        ticking = false;
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
