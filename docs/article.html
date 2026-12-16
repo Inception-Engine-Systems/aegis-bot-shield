@@ -32,22 +32,65 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts",
-  "description": "Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.",
-  "author": {
-    "@type": "Person",
-    "name": "Justin Aharoni"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Inception Engine Systems"
-  },
-  "datePublished": "2026-12-13",
-  "mainEntityOfPage": "https://inception-engine-systems.github.io/aegis-bot-shield/article.html",
-  "image": "https://inception-engine-systems.github.io/aegis-bot-shield/hero-architecture.png",
-  "codeRepository": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
-  "license": "https://opensource.org/licenses/Apache-2.0"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Unicode Tag Smuggling, Fail-Closed Retrieval Receipts, and Delegated Authority in MCP Hosts",
+      "description": "Closing invisible-character prompt injection, synthetic memory provenance, and transitive privilege escalation across SAFE-MCP and OpenSSF AI/ML Security workflows.",
+      "author": {
+        "@type": "Person",
+        "name": "Justin Aharoni"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Inception Engine Systems",
+        "url": "https://inceptionengine.systems"
+      },
+      "datePublished": "2026-12-13",
+      "mainEntityOfPage": "https://inception-engine-systems.github.io/aegis-bot-shield/article.html",
+      "image": "https://inception-engine-systems.github.io/aegis-bot-shield/hero-architecture.png",
+      "codeRepository": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
+      "license": "https://opensource.org/licenses/Apache-2.0",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25301477",
+        "https://zenodo.org/records/25301477",
+        "https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "aegis-bot-shield-bench",
+      "description": "108 deterministic adversarial and positive validation vectors for invisible Unicode Tag smuggling (U+E0000..U+E007F), zero-width/bidi overrides, fail-closed SHA-256 retrieval receipts, and 300-second delegated agent passports.",
+      "identifier": "https://doi.org/10.5281/zenodo.25301477",
+      "url": "https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench",
+      "license": "https://opensource.org/licenses/Apache-2.0",
+      "creator": {
+        "@type": "Organization",
+        "name": "Inception Engine Systems",
+        "url": "https://inceptionengine.systems"
+      },
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25301477",
+        "https://zenodo.org/records/25301477",
+        "https://huggingface.co/spaces/inception-Engine-Systems/aegis-bot-shield-xray"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "aegis-bot-shield",
+      "version": "1.1.0",
+      "programmingLanguage": ["Python", "TypeScript", "JavaScript"],
+      "codeRepository": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
+      "license": "https://opensource.org/licenses/Apache-2.0",
+      "identifier": "https://doi.org/10.5281/zenodo.25301477",
+      "author": {
+        "@type": "Organization",
+        "name": "Inception Engine Systems",
+        "url": "https://inceptionengine.systems"
+      }
+    }
+  ]
 }
   </script>
 

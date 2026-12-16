@@ -24,5 +24,14 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://inception-engine-systems.github.io/aegis-bot-shield/"
+Documentation = "https://inception-engine-systems.github.io/aegis-bot-shield/article.html"
+Repository = "https://github.com/Inception-Engine-Systems/aegis-bot-shield"
+Issues = "https://github.com/Inception-Engine-Systems/aegis-bot-shield/issues"
+Benchmark = "https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench"
+InteractiveXRay = "https://huggingface.co/spaces/inception-Engine-Systems/aegis-bot-shield-xray"
+Archive = "https://doi.org/10.5281/zenodo.25301477"
+
 [tool.setuptools.packages.find]
 include = ["aegis_bot_shield*"]

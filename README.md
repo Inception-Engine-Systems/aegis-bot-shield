@@ -1,15 +1,19 @@
 # aegis-bot-shield
 
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Aegis_Bot_Shield_PR_and_Prompt_Gate-0f0f11?style=flat-square&logo=githubactions&logoColor=dafa9c)](https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate) [![Live Unicode X-Ray](https://img.shields.io/badge/Browser_Demo-Unicode_X--Ray_%26_Passport_Lab-34d399?style=flat-square)](https://inception-engine-systems.github.io/aegis-bot-shield/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25301477-1f6f50?style=flat-square)](https://doi.org/10.5281/zenodo.25301477) [![Benchmark](https://img.shields.io/badge/Benchmark-108_vectors-ffcc4d?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench) [![License](https://img.shields.io/badge/License-Apache_2.0-1f6f50?style=flat-square)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Aegis_Bot_Shield_PR_and_Prompt_Gate-0f0f11?style=flat-square&logo=githubactions&logoColor=dafa9c)](https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate) [![Live Unicode X-Ray](https://img.shields.io/badge/HF_Space-Aegis_Bot_Shield_X--Ray-34d399?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/inception-Engine-Systems/aegis-bot-shield-xray) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25301477-1f6f50?style=flat-square)](https://doi.org/10.5281/zenodo.25301477) [![Benchmark](https://img.shields.io/badge/Benchmark-108_vectors-ffcc4d?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-systems.inceptionengine-2563eb?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=aegis-bot-shield) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Inception-Engine-Systems/aegis-bot-shield/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Inception-Engine-Systems/aegis-bot-shield) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Inception-Engine-Systems/aegis-bot-shield/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Inception-Engine-Systems/aegis-bot-shield) [![License](https://img.shields.io/badge/License-Apache_2.0-1f6f50?style=flat-square)](LICENSE)
 
 **Drop-in ARTEX-era and agentic defense toolkit for GitHub repositories, Python ASGI/FastAPI applications, and Cloudflare Workers.**
 
 Built by **Inception Engine Systems** to cover the operational gaps where generic web bot fight modes and proof-of-work gates do not reach.
 
 - **GitHub Actions Marketplace:** https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate
+- **Interactive Hugging Face X-Ray Space:** https://huggingface.co/spaces/inception-Engine-Systems/aegis-bot-shield-xray
 - **Live Optical Unicode X-Ray & Passport Lab (Zero Login, 100% Client-Side):** https://inception-engine-systems.github.io/aegis-bot-shield/
 - **Archival Release (CERN Zenodo):** https://doi.org/10.5281/zenodo.25301477 (record: https://zenodo.org/records/25301477)
+- **UNESCO Software Heritage Code Vault:** https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Inception-Engine-Systems/aegis-bot-shield
+- **Official MCP Registry Entry:** https://registry.modelcontextprotocol.io/v0/servers?search=aegis-bot-shield
 - **Benchmark Dataset (Hugging Face, 108 adversarial and positive vectors):** https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench
+- **Security Policy:** [SECURITY.md](SECURITY.md)
 - **Drop-In GitHub Action:** `uses: Inception-Engine-Systems/aegis-bot-shield@v1.1.0`
 
 ## Four Defensive Modules

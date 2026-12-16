@@ -1,10 +1,10 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "systems.inceptionengine/aegis-bot-shield",
-  "title": "Aegis Bot Shield & x402 Verification Server",
-  "description": "Hosted PR bot-reputation, deterministic constraint verification, and static CWE safety preflight via 10 free X-Trial-Mode calls, $49/mo Pro API Key, or x402 Base Mainnet USDC.",
+  "title": "Aegis Bot Shield & MCP Verification Server",
+  "description": "Fail-closed MCP Unicode smuggling filter, SHA-256 retrieval receipts, and 300s agent passports.",
   "version": "1.1.0",
-  "websiteUrl": "https://x402.inceptionengine.systems/llms.txt",
+  "websiteUrl": "https://inception-engine-systems.github.io/aegis-bot-shield/article.html",
   "repository": {
     "url": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
     "source": "github"
@@ -15,15 +15,24 @@
       "url": "https://x402.inceptionengine.systems/.well-known/mcp.json"
     }
   ],
-  "x402": {
-    "discoveryUrl": "https://x402.inceptionengine.systems/.well-known/x402.json",
-    "bazaarUrl": "https://x402.inceptionengine.systems/x402/bazaar.json",
-    "network": "eip155:8453",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "payTo": "0x0A1238eCCA70C38D679680F353160D9Fd2dcEEd0",
-    "trialHeader": "X-Trial-Mode: true",
-    "freeTrialCalls": 10,
-    "stripeCheckoutUrl": "https://buy.stripe.com/7sY4gBd5n0el8u93dJ3cc00",
-    "redeemEndpoint": "https://x402.inceptionengine.systems/v1/keys/redeem"
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "zenodo_doi": "10.5281/zenodo.25301477",
+      "zenodo_url": "https://doi.org/10.5281/zenodo.25301477",
+      "hf_benchmark": "https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench",
+      "hf_xray_space": "https://huggingface.co/spaces/inception-Engine-Systems/aegis-bot-shield-xray",
+      "software_heritage_origin": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",
+      "x402": {
+        "discoveryUrl": "https://x402.inceptionengine.systems/.well-known/x402.json",
+        "bazaarUrl": "https://x402.inceptionengine.systems/x402/bazaar.json",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x0A1238eCCA70C38D679680F353160D9Fd2dcEEd0",
+        "trialHeader": "X-Trial-Mode: true",
+        "freeTrialCalls": 10,
+        "stripeCheckoutUrl": "https://buy.stripe.com/7sY4gBd5n0el8u93dJ3cc00",
+        "redeemEndpoint": "https://x402.inceptionengine.systems/v1/keys/redeem"
+      }
+    }
   }
 }
