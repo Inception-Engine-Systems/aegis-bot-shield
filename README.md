@@ -1,6 +1,6 @@
 # aegis-bot-shield
 
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Aegis_Bot_Shield_PR_and_Prompt_Gate-0f0f11?style=flat-square&logo=githubactions&logoColor=dafa9c)](https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate) [![Live Unicode X-Ray](https://img.shields.io/badge/Browser_Demo-Unicode_X--Ray_%26_Passport_Lab-34d399?style=flat-square)](https://inception-engine-systems.github.io/aegis-bot-shield/) [![License](https://img.shields.io/badge/License-Apache_2.0-1f6f50?style=flat-square)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Aegis_Bot_Shield_PR_and_Prompt_Gate-0f0f11?style=flat-square&logo=githubactions&logoColor=dafa9c)](https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate) [![Live Unicode X-Ray](https://img.shields.io/badge/Browser_Demo-Unicode_X--Ray_%26_Passport_Lab-34d399?style=flat-square)](https://inception-engine-systems.github.io/aegis-bot-shield/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25301477-1f6f50?style=flat-square)](https://doi.org/10.5281/zenodo.25301477) [![Benchmark](https://img.shields.io/badge/Benchmark-108_vectors-ffcc4d?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench) [![License](https://img.shields.io/badge/License-Apache_2.0-1f6f50?style=flat-square)](LICENSE)
 
 **Drop-in ARTEX-era and agentic defense toolkit for GitHub repositories, Python ASGI/FastAPI applications, and Cloudflare Workers.**
 
@@ -8,7 +8,9 @@ Built by **Inception Engine Systems** to cover the operational gaps where generi
 
 - **GitHub Actions Marketplace:** https://github.com/marketplace/actions/aegis-bot-shield-pr-and-prompt-gate
 - **Live Optical Unicode X-Ray & Passport Lab (Zero Login, 100% Client-Side):** https://inception-engine-systems.github.io/aegis-bot-shield/
-- **Drop-In GitHub Action:** `uses: Inception-Engine-Systems/aegis-bot-shield@v0.1.0`
+- **Archival Release (CERN Zenodo):** https://doi.org/10.5281/zenodo.25301477 (record: https://zenodo.org/records/25301477)
+- **Benchmark Dataset (Hugging Face, 108 adversarial and positive vectors):** https://huggingface.co/datasets/inception-Engine-Systems/aegis-bot-shield-bench
+- **Drop-In GitHub Action:** `uses: Inception-Engine-Systems/aegis-bot-shield@v1.1.0`
 
 ## Four Defensive Modules
 
@@ -49,6 +51,10 @@ token = mint_passport(
 )
 ```
 
+## SAFE-MCP Detection Rule Quickstart
+
+Import `saf_mcp/detection-rule.yml` into any SAFE-MCP compatible scanner to flag Unicode tag-character smuggling in MCP tool descriptions and memory retrievals. Validate it against the 108-vector benchmark linked above.
+
 ## Live Verification API & MCP Server (10 Free Calls | x402 USDC | Pro API Key)
 
 The local Python middleware and CLI operate completely offline with zero egress. When your CI pipeline or AI agent also wants optional remote SHA-256 bot-syndicate threat checks, deterministic constraint verification, or static CWE preflight, connect to the hosted verification gateway at `https://x402.inceptionengine.systems`:
@@ -70,6 +76,10 @@ curl -X POST https://x402.inceptionengine.systems/x402/bot-reputation \
 - MCP Manifest: `https://x402.inceptionengine.systems/.well-known/mcp.json`
 - Bazaar Catalog: `https://x402.inceptionengine.systems/x402/bazaar.json`
 - LLM Index: `https://x402.inceptionengine.systems/llms.txt`
+
+## Citation
+
+If you use this software or benchmark, please cite it using [CITATION.cff](CITATION.cff) (DOI `10.5281/zenodo.25301477`, version 1.1.0).
 
 ## License
 

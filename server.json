@@ -3,7 +3,7 @@
   "name": "systems.inceptionengine/aegis-bot-shield",
   "title": "Aegis Bot Shield & x402 Verification Server",
   "description": "Hosted PR bot-reputation, deterministic constraint verification, and static CWE safety preflight via 10 free X-Trial-Mode calls, $49/mo Pro API Key, or x402 Base Mainnet USDC.",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "websiteUrl": "https://x402.inceptionengine.systems/llms.txt",
   "repository": {
     "url": "https://github.com/Inception-Engine-Systems/aegis-bot-shield",

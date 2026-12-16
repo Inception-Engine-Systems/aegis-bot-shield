@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark suite, please cite it using the metadata below."
+type: software
+title: "aegis-bot-shield: Fail-Closed Agent Memory Receipts, Unicode Tag Filtering, and Delegated Scope Conformance"
+abstract: "Zero-dependency defense and conformance toolkit implementing canonical Unicode NFKC and tag-character (U+E0000..U+E007F) stripping, fail-closed SHA-256 MCP memory retrieval receipts, sliding-window iterative mutation velocity detection, short-lived agent passports, and SAFE-MCP detection rules."
+authors:
+  - family-names: Aharoni
+    given-names: Justin
+    affiliation: "Inception Engine Systems"
+repository-code: "https://github.com/Inception-Engine-Systems/aegis-bot-shield"
+url: "https://inception-engine-systems.github.io/aegis-bot-shield/"
+license: "Apache-2.0"
+version: "1.1.0"
+date-released: "2026-12-16"
+keywords:
+  - "aegis-bot-shield"
+  - "safe-mcp"
+  - "openssf"
+  - "unicode-security"
+  - "mcp"
+  - "agent-security"
+  - "reproducible-benchmark"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25301477"
+    description: "CERN Zenodo archival software release v1.1.0"
