@@ -7,6 +7,7 @@ authors:
   - family-names: Aharoni
     given-names: Justin
     affiliation: "Inception Engine Systems"
+    orcid: "https://orcid.org/0009-0002-5511-1763"
 repository-code: "https://github.com/Inception-Engine-Systems/aegis-bot-shield"
 url: "https://inception-engine-systems.github.io/aegis-bot-shield/"
 license: "Apache-2.0"
