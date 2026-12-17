@@ -40,6 +40,8 @@ export function inspectPayload(raw: string): EdgeFilterResult {
     text = text.replace(HIDDEN_MD_COMMENT_RE, "");
   }
 
+  text = text.normalize("NFKC");
+
   const poisoned = POISONED_MCP_RE.test(text);
   if (poisoned) {
     detections.push("poisoned_mcp_or_prompt_override");

@@ -17,7 +17,11 @@ from .passport import (
     mint_passport,
     verify_passport,
 )
-from .prompt_filter import PromptFilterResult, inspect_prompt_or_tool_payload
+from .prompt_filter import (
+    PromptFilterResult,
+    inspect_prompt_or_tool_payload,
+    verify_retrieval_receipt,
+)
 from .soar import build_containment_payload, sign_soar_payload, verify_soar_signature
 from .velocity import (
     CoherenceResult,
@@ -47,6 +51,7 @@ __all__ = [
     "verify_passport",
     "PromptFilterResult",
     "inspect_prompt_or_tool_payload",
+    "verify_retrieval_receipt",
     "build_containment_payload",
     "sign_soar_payload",
     "verify_soar_signature",

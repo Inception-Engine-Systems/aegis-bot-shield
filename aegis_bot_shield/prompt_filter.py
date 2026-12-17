@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 
 # Precompiled translation table for O(n) stripping of Unicode Tags (U+E0000..U+E007F),
@@ -76,6 +79,8 @@ def inspect_prompt_or_tool_payload(text: str) -> PromptFilterResult:
         score += 30
         cleaned = _HIDDEN_MD_COMMENT_RE.sub("", cleaned)
 
+    cleaned = unicodedata.normalize("NFKC", cleaned)
+
     if _POISONED_MCP_RE.search(cleaned):
         detections.append("poisoned_mcp_or_prompt_override")
         score += 75
@@ -89,3 +94,23 @@ def inspect_prompt_or_tool_payload(text: str) -> PromptFilterResult:
         detections=detections,
         elapsed_ms=elapsed_ms,
     )
+
+
+def verify_retrieval_receipt(
+    chunk: bytes | str,
+    declared_sha256: str | None = None,
+) -> bool:
+    """Fail closed when a retrieval receipt is missing, malformed, or mismatched."""
+    if not isinstance(declared_sha256, str):
+        return False
+    digest = declared_sha256.strip().lower()
+    if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+        return False
+    if isinstance(chunk, str):
+        raw_bytes = chunk.encode("utf-8", errors="surrogatepass")
+    elif isinstance(chunk, (bytes, bytearray, memoryview)):
+        raw_bytes = bytes(chunk)
+    else:
+        return False
+    actual = hashlib.sha256(raw_bytes).hexdigest()
+    return hmac.compare_digest(actual, digest)
