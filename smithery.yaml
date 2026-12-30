@@ -1,0 +1,19 @@
+# Smithery MCP Directory Manifest for Inception Engine Agent Shield
+startCommand:
+  type: http
+  url: https://x402.inceptionengine.systems/mcp
+  configSchema:
+    type: object
+    required: []
+    properties:
+      iesApiKey:
+        type: string
+        title: "Inception Engine Pro API Key"
+        description: "Optional $49/mo Pro API key (50,000 calls/mo) from https://buy.stripe.com/7sY4gBd5n0el8u93dJ3cc00 (redeemed at https://x402.inceptionengine.systems/v1/keys/redeem)."
+      trialMode:
+        type: boolean
+        default: true
+        title: "Free 10-Call Evaluation Trial"
+        description: "Includes 10 zero-signup evaluation calls on aegis_bot_reputation and ies_constraint_verify."
+  exampleConfig:
+    trialMode: true
